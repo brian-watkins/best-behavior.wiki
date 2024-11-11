@@ -46,7 +46,7 @@ export default behavior("My first behavior", [
 Each of your test files should be structured like the example here, with a default
 export of a `Behavior`.
 
-[Learn more about writing tests here.](WritingTests)
+[Learn more about writing tests here.](WritingBehaviors)
 
 To validate this behavior, use the `best` cli and provide a glob that
 matches the file. So suppose you save the file as `./behaviors/fun.behavior.ts`, you
