@@ -20,7 +20,7 @@ In addition, best-behavior requires a matcher library. We recommend installing
 $ npm install --save-dev best-behavior great-expectations vite playwright
 ```
 
-### Writing a Behavior
+## Writing a Behavior
 
 Let's write a simple behavior.
 
@@ -64,7 +64,7 @@ of best-behavior. [Learn more about the best-behavior config file here.](ConfigF
 Best-Behavior can also be run via a script.
 [Learn more about the best-behavior JS API here.](Api)
 
-### Running Tests in a Web Browser
+## Running Tests in a Web Browser
 
 By default, best-behavior will run tests in Node. However, if you are building a
 browser-based application, you should run your tests in a real web browser so that
