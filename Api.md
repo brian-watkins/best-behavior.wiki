@@ -5,7 +5,7 @@ the `run` function programmatically. This can be useful if you need to provide
 a custom `CoverageReporter`, `Reporter`, `OrderProvider`, or `Logger` -- or if you
 need to do something before or after behaviors are run.
 
-#### best-behavior
+#### best-behavior/run
 
 #### run
 
@@ -41,8 +41,8 @@ interface RunArguments {
   runPickedOnly?: boolean
   viteConfig?: string // relative to working dir
   showBrowser?: boolean
-  reporter?: Reporter // from esbehavior
-  orderProvider?: OrderProvider // from esbehavior
+  reporter?: Reporter
+  orderProvider?: OrderProvider
   logger?: Logger
 }
 ```

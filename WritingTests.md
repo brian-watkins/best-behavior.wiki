@@ -1,7 +1,7 @@
-# Writing Tests with esbehavior
+# Writing Behaviors
 
-esbehavior is a test framework that provides a domain specific language for
-writing *executable documentation*. A test suite using esbehavior is divided up
+Best-Behavior is a test framework that provides a domain specific language for
+writing *executable documentation*. A best-behavior test suite is divided up
 into *behaviors*, each of which is illustrated by a list of *examples*. Each
 example is defined by one or more *scripts*, and each script has three parts:
 
@@ -22,7 +22,7 @@ Let's consider the simplest example, with a script that describes a single *effe
 we expect to *observe*.
 
 ```
-import { behavior, example, effect } from "esbehavior"
+import { behavior, example, effect } from "best-behavior"
 import { expect, is, equalTo } from "great-expectations"
 import { CustomSet } from "../src/customSet.js"
 
@@ -49,8 +49,8 @@ will be output when the test runs.
 
 ### Pick or Skip Examples
 
-The unit of execution in an esbehavior test suite is the *example*. To run particular
-examples only, run best-behavior with the `--picked` flag and use
+Your test suite will have many behaviors and each behavior will have many examples.
+To run particular examples only, run best-behavior with the `--picked` flag and use
 the `pick` function to identify which examples to run:
 
 ```
@@ -102,8 +102,8 @@ effects will be observed. In esbehavior, these actions are defined using the `st
 function.
 
 ```
-import { behavior, example, effect } from "esbehavior"
-import { expect, is, equalTo, stringContaining } from "great-expectations"
+import { behavior, example, effect, step } from "best-behavior"
+import { expect, is, equalTo } from "great-expectations"
 import { CustomSet } from "../src/customSet.js"
 
 const set = new CustomSet()
@@ -140,7 +140,7 @@ after all the steps are completed. Steps can contain assertions, if it makes sen
 and the test will fail if there is an exception inside a step -- just as it would if
 there is an exception inside an effect.
 
-If you run this behavior with best-behavior, you'll notice that the descriptions for
+If you run this behavior, you'll notice that the descriptions for
 the behavior, example, steps, and effects are all printed to the console. In this way,
 best-behavior allows you to generate a human-readable specification that you could
 share with others.
@@ -184,8 +184,8 @@ step and effect.
 Let's update our previous example to use a context that provides a new CustomSet.
 
 ```
-import { behavior, example, effect } from "esbehavior"
-import { expect, is, equalTo, stringContaining } from "great-expectations"
+import { behavior, example, effect, step } from "best-behavior"
+import { expect, is, equalTo } from "great-expectations"
 import { CustomSet } from "../src/customSet.js"
 
 const customSetContext = {
@@ -223,6 +223,11 @@ Now, each example that uses our new `customSetContext` will get a new instance o
 `CustomSet` to work with. Notice that each step and effect gets a reference to
 the newly created CustomSet via the first argument of its associated function.
 
+Each example should be considered as an isolated unit that exercises the code under
+test independently. Examples are, by default, run in random order in an attempt
+to ensure that this is the case. And, for this reason, examples should never share
+state. Instead, examples can share a *context* to reuse testing code.
+
 
 ### Describing Presuppositions
 
@@ -232,8 +237,8 @@ more specific setup. You can specify *facts* as part of your script to describe
 conditions that are specific to an example. For example:
 
 ```
-import { behavior, example, effect } from "esbehavior"
-import { expect, is, equalTo, stringContaining } from "great-expectations"
+import { behavior, example, effect, fact, step } from "best-behavior"
+import { expect, is, equalTo } from "great-expectations"
 import { CustomSet } from "../src/customSet.js"
 
 const customSetContext = {
@@ -291,8 +296,8 @@ effects, *and then* performing more steps and observing more effects, etc.
 Chain together scripts in one example, using `andThen`.
 
 ```
-import { behavior, example, effect } from "esbehavior"
-import { expect, is, equalTo, stringContaining } from "great-expectations"
+import { behavior, example, effect, fact, step } from "best-behavior"
+import { expect, is, equalTo } from "great-expectations"
 import { CustomSet } from "../src/customSet.js"
 
 const customSetContext = {
@@ -343,7 +348,7 @@ at the end of the preceding script will be used in this script.
 
 ### Executable Documentation
 
-esbehavior asks you to structure your tests in a specific way -- in terms of
+Best-Behavior asks you to structure your tests in a specific way -- in terms of
 behaviors and examples -- and structure your examples in terms of scripts,
 with facts, steps, and effects as small functions each with their own
 descriptions. This might seem like extra work compared with other testing
