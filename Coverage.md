@@ -38,12 +38,9 @@ Note: For best results with code coverage, use a version of Node >= 22.8. This w
 ensure that code coverage for modules exercised both in node and the browser can be
 properly merged.
 
-You can override the default code coverage capability by providing a custom
-`CoverageReporter` via the best-behavior config file `coverageReporter` attribute.
-
-#### best-behavior/coverage
-
-#### CoverageReporter
+You can override the default code coverage capability by providing an object
+that conforms to the `CoverageReporter` interface via the best-behavior config
+file `coverageReporter` attribute.
 
 ```
 interface CoverageReporter {
