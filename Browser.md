@@ -140,7 +140,7 @@ If you need to load any other (non-local) web page, just supply a full url to th
 `goto` method of the `page` object.
 
 
-### Render a Component for Testing
+#### Render a Component for Testing
 
 Often it's easier and faster to test parts of your browser-based appliction in
 isolation. You might, for example, divide the user interface into sub-components
