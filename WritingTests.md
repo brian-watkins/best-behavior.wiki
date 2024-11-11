@@ -358,4 +358,4 @@ javascript applications are run in a web browser. If your code will ultimately
 run in a web browser, then you should also test it in a web browser. 
 
 [Learn more about how best-behavior makes it easy to test your code in a
-real web browser.](./Browser.md)
+real web browser.](Browser)
