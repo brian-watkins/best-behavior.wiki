@@ -46,3 +46,9 @@ interface RunArguments {
   logger?: Logger
 }
 ```
+
+The `RunArguments` closely follows the general best-behavior config file format.
+For more on `BrowserBehaviorOptions`, `Reporter`, `OrderProvider`, and `Logger`
+see the [config file documentation](ConfigFile).
+
+For more on `CoverageReporter` see the [code coverage documentation](Coverage).

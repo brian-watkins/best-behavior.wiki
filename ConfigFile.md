@@ -8,18 +8,46 @@ The config file should have one default export of the type `BestBehaviorConfig`:
 
 ```
 interface BestBehaviorConfig {
+
+  // Customize the Playwright Browser
   browser?: PlaywrightBrowserGenerator
+
+  // Customize the Playwright Browser Context
   context?: PlaywrightBrowserContextGenerator
+
+  // Specify behavior files
   behaviorGlobs?: Array<string>
+
+  // Specify behaviors to run in the browser
   browserBehaviors?: BrowserBehaviorOptions
+
+  // Stop test suite on first failure
   failFast?: boolean
+
+  // Specify whether to collect code coverage data
   collectCoverage?: boolean
+
+  // Provide a custom CoverageReporter
   coverageReporter?: CoverageReporter
+
+  // Path to vite config file (relative to working dir)
   viteConfig?: string
+
+  // Provide a custom Reporter (see below)
   reporter?: Reporter
+
+  // Provide a custom OrderProvider  (see below)
   orderProvider?: OrderProvider
+
+  // Provide a custom Logger (see below)
   logger?: Logger
 }
+
+type PlaywrightBrowserGenerator =
+  (showBrowser: boolean) => Promise<Browser>
+
+export type PlaywrightBrowserContextGenerator =
+  (browser: Browser, localServerURL?: string) => Promise<BrowserContext>
 
 interface BrowserBehaviorOptions {
   globs?: Array<string>
@@ -44,3 +72,97 @@ export default defineConfig({
 Use a config file to do custom configuration of the Playwright `Browser` or the default
 Playwright `BrowserContext`. You can also use a config to supply a `Logger`, a custom
 `CoverageReporter`, or a custom esbehavior `Reporter` or `OrderProvider`.
+
+
+### Custom CoverageReporter
+
+Read more about [code coverage and how to customize it here](Coverage).
+
+
+### Custom Reporter
+
+Provide a custom reporter by implementing the `Reporter` interface:
+
+```
+interface Failure {
+  message?: string
+  operator?: string
+  expected?: any
+  actual?: any
+  stack?: string
+}
+
+interface ValidClaim {
+  type: "valid-claim"
+  description: string
+  durationInMillis?: number
+  subsumedResults: Array<ClaimResult>
+}
+
+interface SkippedClaim {
+  type: "skipped-claim"
+  description: string
+  durationInMillis?: number
+  subsumedResults: Array<ClaimResult>
+}
+
+interface InvalidClaim {
+  type: "invalid-claim"
+  description: string
+  durationInMillis?: number
+  error: Failure
+  subsumedResults: Array<ClaimResult>
+}
+
+type ClaimResult = ValidClaim | InvalidClaim | SkippedClaim
+
+interface Reporter {
+  start(orderDescription: string): void
+  end(summary: Summary): void
+  terminate(error: Failure): void
+
+  startBehavior(description: string): void
+  endBehavior(): void
+
+  startExample(description?: string): void
+  endExample(): void
+
+  startScript(location: string): void
+  endScript(): void
+
+  recordPresupposition(result: ClaimResult): void
+  recordAction(result: ClaimResult): void
+  recordObservation(result: ClaimResult): void
+}
+```
+
+
+### Custom OrderProvider
+
+By default, behaviors, examples, and effects are all evaluated in random order.
+A seed is printed out by the default reporter which can be used with the
+`--seed` flag from the command line to run again with a previous ordering.
+
+To provide your own custom ordering mechanism, implement the `OrderProvider`
+interface.
+
+```
+interface OrderProvider {
+  description: string
+  order<T>(items: Array<T>): Array<T>
+}
+```
+
+
+### Custom Logger
+
+The Logger provides the mechanism by which best-behavior writes output of all kinds.
+By default, output is written to the console, but you can customize that by providing
+an object that implements the `Logger` interface.
+
+```
+interface Logger {
+  info(line: string, source?: string): void
+  error(error: string, source?: string): void
+}
+```
