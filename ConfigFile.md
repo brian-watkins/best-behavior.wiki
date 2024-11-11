@@ -41,6 +41,7 @@ interface BestBehaviorConfig {
 
   // Provide a custom Logger (see below)
   logger?: Logger
+
 }
 
 type PlaywrightBrowserGenerator =
@@ -70,8 +71,8 @@ export default defineConfig({
 ```
 
 Use a config file to do custom configuration of the Playwright `Browser` or the default
-Playwright `BrowserContext`. You can also use a config to supply a `Logger`, a custom
-`CoverageReporter`, or a custom esbehavior `Reporter` or `OrderProvider`.
+Playwright `BrowserContext`. You can also use a config to supply a custom `Logger`,
+a custom `CoverageReporter`, a custom `Reporter`, or a custom `OrderProvider`.
 
 
 ### Custom CoverageReporter
