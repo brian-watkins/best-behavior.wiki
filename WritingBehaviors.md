@@ -15,6 +15,7 @@ to show.
 
 This guide will show you how to write esbehavior behaviors, one step at a time.
 
+In addition, you can read an [overview of the domain language](DomainLanguage).
 
 ### The Simplest Example
 

@@ -77,7 +77,7 @@ a custom `CoverageReporter`, a custom `Reporter`, or a custom `OrderProvider`.
 
 ### Custom CoverageReporter
 
-Read more about [code coverage and how to customize it here](Coverage).
+Learn more about [code coverage and how to customize it](Coverage).
 
 
 ### Custom Reporter

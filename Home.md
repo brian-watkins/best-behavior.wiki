@@ -46,7 +46,9 @@ export default behavior("My first behavior", [
 Each of your test files should be structured like the example here, with a default
 export of a `Behavior`.
 
-[Learn more about writing behaviors here.](WritingBehaviors)
+[Learn more about writing behaviors](WritingBehaviors).
+
+[Read an overview of the domain language](DomainLanguage).
 
 To validate this behavior, use the `best` cli and provide a glob that
 matches the file. So suppose you save the file as `./behaviors/fun.behavior.ts`, you
@@ -56,13 +58,13 @@ could run the file, like so:
 $ best --behaviors './behaviors/**/*.behavior.ts'
 ```
 
-[Learn more about the cli here.](Cli)
+[Learn more about the cli](Cli).
 
 Use a config file for capturing common cli flags or for more advanced customization
-of best-behavior. [Learn more about the best-behavior config file here.](ConfigFile)
+of best-behavior. [Learn more about the best-behavior config file](ConfigFile).
 
 Best-Behavior can also be run via a script.
-[Learn more about the best-behavior JS API here.](Api)
+[Learn more about the best-behavior JS API](Api).
 
 ## Running Tests in a Web Browser
 
@@ -79,4 +81,4 @@ $ best --behaviors './behaviors/**/*.behavior.ts'
        --runInBrowser '**/*'
 ```
 
-[Learn more about using a web browser during your tests here.](Browser)
+[Learn more about using a web browser during your tests](Browser).
