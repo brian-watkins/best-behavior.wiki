@@ -21,6 +21,9 @@ interface BestBehaviorConfig {
   // Specify behaviors to run in the browser
   browserBehaviors?: BrowserBehaviorOptions
 
+  // Validate behaviors in parallel
+  parallel?: boolean
+
   // Stop test suite on first failure
   failFast?: boolean
 
@@ -36,8 +39,8 @@ interface BestBehaviorConfig {
   // Provide a custom Reporter (see below)
   reporter?: Reporter
 
-  // Provide a custom OrderProvider  (see below)
-  orderProvider?: OrderProvider
+  // Specify the order to be used in validating behaviors (see below)
+  orderType?: OrderType
 
   // Provide a custom Logger (see below)
   logger?: Logger
@@ -60,7 +63,7 @@ Use the `defineConfig` function to make specifying and exporting the config easy
 
 ```
 import { firefox } from "playwright"
-import { defineConfig } from "best-behavior/config"
+import { defineConfig } from "best-behavior/run"
 
 export default defineConfig({
   behaviorGlobs: [
@@ -73,6 +76,20 @@ export default defineConfig({
 Use a config file to do custom configuration of the Playwright `Browser` or the default
 Playwright `BrowserContext`. You can also use a config to supply a custom `Logger`,
 a custom `CoverageReporter`, a custom `Reporter`, or a custom `OrderProvider`.
+
+
+### Specifying OrderType
+
+By default, behaviors, examples, and effects are all evaluated in random order.
+A seed is printed out by the default reporter which can be used with the
+`--seed` flag from the command line to run again with a previous ordering.
+
+You may override the default ordering by specifying an `OrderType` explicitly,
+using functions from the `best-behavior/run` module.
+
+Use the `randomOrder(seed: string)` function 
+to specify a random ordering. Use the `defaultOrder()` function to specify that
+behaviors, examples, and effects should be run in the order encountered.
 
 
 ### Custom CoverageReporter
@@ -134,23 +151,6 @@ interface Reporter {
   recordPresupposition(result: ClaimResult): void
   recordAction(result: ClaimResult): void
   recordObservation(result: ClaimResult): void
-}
-```
-
-
-### Custom OrderProvider
-
-By default, behaviors, examples, and effects are all evaluated in random order.
-A seed is printed out by the default reporter which can be used with the
-`--seed` flag from the command line to run again with a previous ordering.
-
-To provide your own custom ordering mechanism, implement the `OrderProvider`
-interface.
-
-```
-interface OrderProvider {
-  description: string
-  order<T>(items: Array<T>): Array<T>
 }
 ```
 

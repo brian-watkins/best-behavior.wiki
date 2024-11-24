@@ -12,6 +12,7 @@ Options:
   --config        path to best behavior config file
   --behaviors     globs that match behaviors; relative to working dir; may specify multiple
   --runInBrowser  globs that match behaviors to run in browser; subset of behaviors; may specify multiple
+  --parallel      run behaviors in parallel
   --failFast      stop on first invalid claim
   --picked        run only picked behaviors and examples
   --seed          specify seed for random ordering
@@ -34,3 +35,13 @@ $ best --behaviors 'tests/**/*.behavior.ts' \
 
 Note the quotes around the globs ... if you forget those then the shell may
 interpret them itself and you may get unexpected results.
+
+### Validating Behaviors in Parallel
+
+As the set of behaviors grows, you may want to consider validating behaviors
+in parallel by setting the `parallel` flag. Running with the `parallel` flag will start
+a number of worker threads equal to `(os.availableParallelism() / 2) + 1`.
+
+Note that when validating behaviors in parallel, the `failFast` flag does nothing.
+In other words, when validating behaviors in parallel, all behaviors will be
+validated even if invalid claims are encountered.

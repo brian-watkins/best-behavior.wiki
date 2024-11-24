@@ -22,7 +22,7 @@ automatically.
 2. In your best-behavior config file, create an instance of
 `MonocartCoverageReporter` and pass the configuration to the constructor:
   ```
-  import { defineConfig } from "best-behavior/config"
+  import { defineConfig } from "best-behavior/run"
   import { MonocartCoverageReporter } from "best-behavior/coverage"
 
   export default defineConfig({
@@ -57,3 +57,8 @@ For example, if you need coverage data in Istanbul format, then you could write
 a custom `CoverageReporter` that uses [v8-to-istanbul](https://www.npmjs.com/package/v8-to-istanbul)
 to transform the `V8CoverageData`, save it to a file, and then generate
 reports with `nyc`. 
+
+Note that when validating behaviors in parallel, the `CoverageReporter` will have its
+`start` and `end` methods called on the main thread and on each worker thread. You can
+use the `isMainThread` property from the node `worker_threads` module to determine
+which thread is calling the function.
