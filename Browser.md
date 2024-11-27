@@ -82,8 +82,13 @@ type PlaywrightBrowserContextGenerator =
 useBrowser<T>(context?: ContextWithBrowser<T>): Context<T>
 
 interface BrowserTestInstrument {
+
   // A Playwright Page
   page: Page
+
+  // Whether the browser is open and visible (ie not headless)
+  isVisible: boolean
+
 }
 ```
 
