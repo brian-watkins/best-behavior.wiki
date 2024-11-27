@@ -6,7 +6,10 @@ documentation (i.e. "tests") in Node or a real web browser.
 
 ## Getting Started
 
-Best-behavior works best with Typescript.
+Best-behavior works best with Typescript. Note that best-behavior is an
+ECMAScript module with defined package exports. So, you'll need to
+[configure typescript to use a `moduleResolution` algorithm
+that supports this](https://www.typescriptlang.org/tsconfig/#moduleResolution).
 
 Best-behavior uses [Vite](https://vitejs.dev) and
 [Playwright](https://playwright.dev). These are all peer dependencies of
