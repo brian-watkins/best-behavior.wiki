@@ -13,7 +13,7 @@ interface BestBehaviorConfig {
   browser?: PlaywrightBrowserGenerator
 
   // Customize the Playwright Browser Context
-  context?: PlaywrightBrowserContextGenerator
+  browserContext?: PlaywrightBrowserContextGenerator
 
   // Specify behavior files
   behaviorGlobs?: Array<string>
