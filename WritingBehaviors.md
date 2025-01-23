@@ -227,7 +227,8 @@ the newly created CustomSet via the first argument of its associated function.
 Each example should be considered as an isolated unit that exercises the code under
 test independently. Examples are, by default, run in random order in an attempt
 to ensure that this is the case. And, for this reason, examples should never share
-state. Instead, examples can share a *context* to reuse testing code.
+state. Instead, examples that share the same setup or teardown logic should simply
+use the same *context*.
 
 
 ### Describing Presuppositions
@@ -345,6 +346,80 @@ export default behavior("Custom Set", [
 The `andThen` function just takes another script which will run after the
 preceding one, if the preceding one is successful. The value of the context
 at the end of the preceding script will be used in this script.
+
+
+### A Behavior with a Context
+
+If you need to do any setup or teardown for each *example* in a behavior,
+you should put this logic in a Context and supply it to each example. Sometimes,
+however, you may find that you want to do setup or teardow operations for the
+Behavior as a whole. For example, suppose there is a containerized database
+that will be exercised by all the examples in a behavior, and suppose it is slow
+to start and stop this container for each example. In this case, you can use
+`behaviorUsing` to generate a behavior with a Context that handles the setup
+and teardown logic for the behavior as a whole.
+
+First, define a Context for the Behavior. We use `behaviorUsing` to create
+a function that will allow us to define behaviors that use this
+context.
+
+```
+import { behaviorUsing, Context } from "best-behavior"
+
+const databaseContext: Context<MyDatabaseConnection> = {
+  init: () => new MyDatabaseConnection(),
+  teardown: (dbConnection) => dbConnection.stop()
+}
+
+export const databaseBehavior = behaviorUsing(databaseContext)
+```
+
+In our behavior file, we can import `databaseBehavior` and use that
+to define our behavior:
+
+```
+import { example, Context } from "best-behavior"
+import { databaseBehavior } from "./databaseBehavior.ts"
+
+const exampleContext: Context<TestApp, MyDatabaseConnection> = {
+  init: (dbConnection) => new TestApp(dbConnection)
+}
+
+export default databaseBehavior("reading and writing", use => [
+
+  example(use(exampleContext))
+    .description("my description")
+    .script({
+      suppose: [ ... ],
+      perform: [ ... ],
+      observe: [ ... ],
+    })
+
+])
+```
+
+Notice that the signature of `databaseBehavior` differs from the signature of
+the typical `behavior` function. Here, `databaseBehavior` expects a description
+and a *function* that produces an array of examples. That function accepts one
+argument, itself a function (called `use` here) that accepts a
+`Context<T, Initial>` and produces a `Context<T>` that can be used with the
+examples. In our case, `use` expects a `Context<TestApp, MyDatabaseConnection>`
+which means that it's `init` function expects to be provided with a
+`MyDatabaseConnection` -- that is, the value of the behavior's context.
+
+We say an example "references" the behavior's context when it calls the `use`
+function to produce a context for the example that itself depends on the
+behavior's context. The first example that references the behavior's context
+in this way will cause the behavior's context `init` function to be called. The
+`teardown` function of the behavior's context will be called after all examples
+in the behavior have been executed, so long as at least one of those examples
+references the behavior's context.
+
+Use behavior contexts sparingly. The value of a behavior context is shared
+across examples, which can lead to test pollution. Prefer putting setup and
+teardown logic in example contexts if possible; reserve behavior contexts for
+situations in which it is too costly to do certain setup or teardown processes
+on a per-example basis.
 
 
 ### Executable Documentation
