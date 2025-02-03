@@ -21,6 +21,13 @@ interface BestBehaviorConfig {
   // Specify behaviors to run in the browser
   browserBehaviors?: BrowserBehaviorOptions
 
+  // Specify a context that defines init and teardown
+  // functions for the validation run. The context value
+  // must be JSON-serializable for use with browser-based
+  // behaviors and when validating behaviors in
+  // parallel. (See below)
+  context?: Context<any>
+
   // Validate behaviors in parallel
   parallel?: boolean
 
@@ -74,8 +81,43 @@ export default defineConfig({
 ```
 
 Use a config file to do custom configuration of the Playwright `Browser` or the default
-Playwright `BrowserContext`. You can also use a config to supply a custom `Logger`,
+Playwright `BrowserContext`. You can also use a config to supply a `Context<any>` that
+defines setup or teardown logic for the validation run, a custom `Logger`,
 a custom `CoverageReporter`, a custom `Reporter`, or a custom `OrderProvider`.
+
+
+### Specifying a Context for the Validation Run
+
+Sometimes you may need to do some setup or teardown logic for the validation
+run as a whole. For example, if you need to start the application at the
+beginning of some end-to-end tests, and tear it down after they have completed.
+
+You may specify a `Context<T>` via the config file that defines 'global' setup
+and teardown logic for the validation run as a whole. The `init` function of
+this context will be called once before any behaviors are validated. If the `init`
+function returns a value, that value will be available to examples via the
+`runContext()` function, which generates a `Context<T>`. After all behaviors
+have been validated or skipped, the `teardown` function of the context will be
+called once (if it exists).
+
+It can be helpful to use a `Context` defined via the config file to pass
+runtime parameters to examples. You can use `useWithContext` to generate
+a function that provides the initialized context value to other contexts
+like so:
+
+```
+const useRunAttributes = useWithContext({
+  runAttributes: runContext()
+})
+
+const myContext = useRunAttributes({
+  init: ({ runAttributes }) => new TestApp(runAttributes)
+})
+```
+
+Note that if you call `runContext()` in behaviors that are running in
+the browser or in behaviors that are being validated in parallel, the value
+of the context must be JSON-serializable.
 
 
 ### Specifying OrderType
