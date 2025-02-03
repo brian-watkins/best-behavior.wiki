@@ -69,15 +69,14 @@ To access a Playwright Page in an example, use the `browserContext` function fro
 the `best-behavior/browser` module to create a context.
 
 ```
-export interface BrowserContextOptions {
+interface BrowserContextOptions {
   contextGenerator?: PlaywrightBrowserContextGenerator
 }
 
 type PlaywrightBrowserContextGenerator =
   (browser: Browser, localServerURL?: string) => Promise<BrowserContext>
 
-// With no context specified, T is a BrowserTestInstrument
-browserContext(options: BrowserContextOptions): Context<BrowserTestInstrument>
+function browserContext(options: BrowserContextOptions): Context<BrowserTestInstrument>
 
 interface BrowserTestInstrument {
 
@@ -90,12 +89,12 @@ interface BrowserTestInstrument {
 }
 ```
 
-`browserContext` is a normal best-behavior `Context` that provides a
-`BrowserTestInstrument`, which provides access to a Playwright
-`Page` object.
+`browserContext()` generates a normal best-behavior `Context` that provides a
+`BrowserTestInstrument`, via which you can access a Playwright `Page` object
+in your example.
 
 For advanced use cases, you can customize the Playwright `BrowserContext`
-by supplying a `PlaywrightBrowserContextGenerator`. 
+by supplying a `PlaywrightBrowserContextGenerator` via the options parameter.
 
 Once your example has access to a `BrowserTestInstrument`, there are
 several approaches you can take:
