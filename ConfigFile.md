@@ -209,3 +209,18 @@ interface Logger {
   error(error: string, source?: string): void
 }
 ```
+
+Best-Behavior provides an implementation of `Logger` that writes to the console, which
+you can configure to ignore certain log messages. Use the `consoleLogger` from `best-behavior/run`
+and provide an optional array of RegExp expressions. Log messages that match one of the
+provided expressions will be ignored.
+
+```
+defineConfig({
+  logger: consoleLogger({
+    ignore: [
+      /React DevTools/
+    ]
+  })
+})
+```
