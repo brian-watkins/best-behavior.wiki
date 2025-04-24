@@ -1,8 +1,9 @@
 # Config File
 
-You may specify options for best-behavior in a config file. By default, best-behavior will look
-for a file called `best.config.(js|cjs|mjs|ts|mts)` in the current working directory.
-Alternatively, a config file location may be specified via the `--config` CLI option.
+You may specify options for best-behavior in a config file. By default,
+best-behavior will look for a file called `best.config.(js|cjs|mjs|ts|mts)` in
+the current working directory. Alternatively, a config file location may be
+specified via the `--config` CLI option.
 
 The config file should have one default export of the type `BestBehaviorConfig`:
 
@@ -66,7 +67,8 @@ interface BrowserBehaviorOptions {
 }
 ```
 
-Use the `defineConfig` function to make specifying and exporting the config easy:
+Use the `defineConfig` function to make specifying and exporting the config
+easy:
 
 ```
 import { firefox } from "playwright"
@@ -80,45 +82,39 @@ export default defineConfig({
 })
 ```
 
-Use a config file to do custom configuration of the Playwright `Browser` or the default
-Playwright `BrowserContext`. You can also use a config to supply a `Context<any>` that
-defines setup or teardown logic for the validation run, a custom `Logger`,
-a custom `CoverageReporter`, a custom `Reporter`, or a custom `OrderProvider`.
-
+Use a config file to do custom configuration of the Playwright `Browser` or the
+default Playwright `BrowserContext`. You can also use a config to supply a
+`Context<any>` that defines setup or teardown logic for the validation run, a
+custom `Logger`, a custom `CoverageReporter`, a custom `Reporter`, or a custom
+`OrderProvider`.
 
 ### Specifying a Context for the Validation Run
 
-Sometimes you may need to do some setup or teardown logic for the validation
-run as a whole. For example, if you need to start the application at the
-beginning of some end-to-end tests, and tear it down after they have completed.
+Sometimes you may need to do some setup or teardown logic for the validation run
+as a whole. For example, if you need to start the application at the beginning
+of some end-to-end tests, and tear it down after they have completed.
 
 You may specify a `Context<T>` via the config file that defines 'global' setup
 and teardown logic for the validation run as a whole. The `init` function of
-this context will be called once before any behaviors are validated. If the `init`
-function returns a value, that value will be available to examples via the
-`runContext()` function, which generates a `Context<T>`. After all behaviors
-have been validated or skipped, the `teardown` function of the context will be
-called once (if it exists).
+this context will be called once before any behaviors are validated. If the
+`init` function returns a value, that value will be available to examples via
+the `globalContext()` function, which itself generates a `Context<T>` that
+provides the value. After all behaviors have been validated or skipped, the
+`teardown` function of the global context will be called once (if it exists).
 
-It can be helpful to use a `Context` defined via the config file to pass
-runtime parameters to examples. You can use `useWithContext` to generate
-a function that provides the initialized context value to other contexts
-like so:
+It can be helpful to use a `Context` defined via the config file to pass runtime
+parameters to examples. You can use `use` to generate a function that provides
+the initialized context value to other contexts like so:
 
 ```
-const useRunAttributes = useWithContext({
-  runAttributes: runContext()
-})
-
-const myContext = useRunAttributes({
-  init: ({ runAttributes }) => new TestApp(runAttributes)
+const myContext = use(globalContext(), {
+  init: (globalContextValue) => new TestApp(globalContextValue)
 })
 ```
 
-Note that if you call `runContext()` in behaviors that are running in
-the browser or in behaviors that are being validated in parallel, the value
-of the context must be JSON-serializable.
-
+Note that if you call `globalContext()` in behaviors that are running in the
+browser or in behaviors that are being validated in parallel, the value of the
+context must be JSON-serializable.
 
 ### Specifying OrderType
 
@@ -129,15 +125,13 @@ A seed is printed out by the default reporter which can be used with the
 You may override the default ordering by specifying an `OrderType` explicitly,
 using functions from the `best-behavior/run` module.
 
-Use the `randomOrder(seed: string)` function 
-to specify a random ordering. Use the `defaultOrder()` function to specify that
-behaviors, examples, and effects should be run in the order encountered.
-
+Use the `randomOrder(seed: string)` function to specify a random ordering. Use
+the `defaultOrder()` function to specify that behaviors, examples, and effects
+should be run in the order encountered.
 
 ### Custom CoverageReporter
 
 Learn more about [code coverage and how to customize it](Coverage).
-
 
 ### Custom Reporter
 
@@ -196,12 +190,11 @@ interface Reporter {
 }
 ```
 
-
 ### Custom Logger
 
-The Logger provides the mechanism by which best-behavior writes output of all kinds.
-By default, output is written to the console, but you can customize that by providing
-an object that implements the `Logger` interface.
+The Logger provides the mechanism by which best-behavior writes output of all
+kinds. By default, output is written to the console, but you can customize that
+by providing an object that implements the `Logger` interface.
 
 ```
 interface Logger {
@@ -210,10 +203,10 @@ interface Logger {
 }
 ```
 
-Best-Behavior provides an implementation of `Logger` that writes to the console, which
-you can configure to ignore certain log messages. Use the `consoleLogger` from `best-behavior/run`
-and provide an optional array of RegExp expressions. Log messages that match one of the
-provided expressions will be ignored.
+Best-Behavior provides an implementation of `Logger` that writes to the console,
+which you can configure to ignore certain log messages. Use the `consoleLogger`
+from `best-behavior/run` and provide an optional array of RegExp expressions.
+Log messages that match one of the provided expressions will be ignored.
 
 ```
 defineConfig({
