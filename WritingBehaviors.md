@@ -437,7 +437,7 @@ const appContext = contextMap({ database: databaseContext() })
 ```
 
 `appContext` will then provide an object containing `database` and `server`
-entried, which you can use just like any other context; best-behavior will take
+entries, which you can use just like any other context; best-behavior will take
 care of initializing the ContextMap's contexts in the appropriate order.
 
 ### Executable Documentation
