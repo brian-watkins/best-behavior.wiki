@@ -32,6 +32,12 @@ is executed, then the claim is invalid, otherwise it is valid.
 
 There are three types of claims -- `Facts`, `Steps`, and `Effects` --
 which compose a `Script`.
+- `Facts` describe the presuppositions that must be true for the example to be
+valid. 
+- `Steps` describe actions that are taken to exercise the subject under
+test. 
+- `Effects` describe changes in the subject or the environment that are
+expected to be the observable results of performing the `Steps`.
 
 Each `Script` provides an order by which its claims are evaluated:
 
