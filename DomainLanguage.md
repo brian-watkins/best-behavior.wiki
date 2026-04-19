@@ -9,7 +9,15 @@ are evaluated in random order (by default). If all `Examples`
 are valid, then the `Behavior` is valid, otherwise it is invalid.
 
 An `Example` may have a `Context`, which provides a value.
-An `Example` may have a description.
+
+A `Context` is best thought of as the subject under test. In complex cases, the
+`Context` might be a wrapper around the subject under test which exposes various
+functions to make it easy to control and observe the subject. For example, the
+Context might be a Page Object, when following the page object model for browser
+based testing.
+
+An `Example` may also have a description.
+
 An `Example` must have at least one `Script`.
 
 A `Script` is a sequence of claims. 
