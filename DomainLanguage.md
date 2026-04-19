@@ -27,12 +27,9 @@ which compose a `Script`.
 
 Each `Script` provides an order by which its claims are evaluated:
 
-1. Suppose zero or more `Facts` are valid.
-2. Perform zero or more `Steps`.
-3. Observe zero or more `Effects`.
-
-`Facts` and `Steps` are evaluated in the order provided. `Effects` are
-evaluated in random order (by default).
+1. Any `Facts` are evaluated in the order provided.
+2. Any `Steps` are evaluated in the order provided.
+3. Any `Effects` are evaluated in random order (by default).
 
 If a `Fact` is invalid, then the `Example` is invalid and the remaining
 claims in the `Script` are skipped.
@@ -41,7 +38,7 @@ If a `Step` is invalid, then the `Example` is invalid and the remaining
 claims in the `Script` are skipped.
 
 If an `Effect` is invalid, then the `Example` is invalid, but,
-nevertheless, an attempt is made to observe the remaining `Effects`.
+nevertheless, an attempt is made to evaluate the remaining `Effects`.
 
 An `Example` may have more than one `Script`. If all the claims
 in a `Script` are valid, then the claims in the next `Script` will
